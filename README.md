@@ -30,7 +30,7 @@ npm run build
 
 画面はGitHub Pages、認証とデータ保存は既存の裏方 Firebaseプロジェクト`urakata-app`を利用します。
 
-- 認証入口: `https://lmc-mobile.sorairosystem.com/schedule-authorize.html`
+- 認証入口: `https://account.urakatabu.com/`
 - API: `https://asia-northeast1-urakata-app.cloudfunctions.net/lmcScheduleApi`
 - 連携先ソース: `https://github.com/erdaosataillang/lmc-app`
 
@@ -48,3 +48,6 @@ npm run build
 
 ## シフト管理
 日程調整と切り替えて、プロジェクトごとに期間を指定したシフト表を作成できます。共有リンクから裏方アカウントで各自の時間帯を登録・更新できます。時間軸・週間・登録一覧を備え、指定時刻の在席者と人数を表示します。終了時刻は在席人数に含めません。シフトは開催日時の確定で締め切りません。
+
+## 共通ポータルでの公開
+本番URLは https://app.urakatabu.com/schedule/ です。共通ポータル festival-radios の prepare-pages.mjs がこのリポジトリを取得し、VITE_BASE_PATH=/schedule/ でビルドします。公開はポータル全体の確認後に hosting:portal へ行います。認証の戻り先は本番URLと既存の共有先を許可しています。

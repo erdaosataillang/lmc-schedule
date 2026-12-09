@@ -16,7 +16,7 @@ export default function AvailabilitySchedule({poll,answers,profile,demo,owner,we
  const [confirmOpen,setConfirmOpen]=useState(false),[finalDate,setFinalDate]=useState(from),[finalStart,setFinalStart]=useState("10:00"),[finalEnd,setFinalEnd]=useState("11:00");
  const myAnswer=profile?answers.find(a=>a.uid===profile.id):undefined,locked=!!poll.confirmedSlot;
  useEffect(()=>{setDraft(myAnswer?.availability??[]);setUnavailable(myAnswer?.unavailable??false);setDirty(false);setSaved(!!myAnswer);},[poll.id,myAnswer]);
- useEffect(()=>{setDate(from);setFinalDate(from);setView(poll.mode==="shift"?"timeline":"week");},[poll.id,from,poll.mode]);
+ useEffect(()=>{setDate(from);setFinalDate(from);setView(poll.mode==="shift"?"timeline":window.matchMedia("(max-width:600px)").matches?"list":"week");},[poll.id,from,poll.mode]);
  const displayAnswers=answers;
  const entries=displayAnswers.flatMap((a,index)=>(a.availability??[]).map(s=>({...s,name:a.name,uid:(a as Answer).uid,color:index%3}))).sort((a,b)=>a.date.localeCompare(b.date)||a.start.localeCompare(b.start));
  const days=Array.from({length:7},(_,i)=>new Date(week.getFullYear(),week.getMonth(),week.getDate()+i));

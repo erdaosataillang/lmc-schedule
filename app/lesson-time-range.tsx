@@ -1,0 +1,11 @@
+import {useState} from "react";
+import {X} from "lucide-react";
+import {type Slot,dayLabel} from "@/lib/schedule";
+import {afterClass,beforeClass,boundaryMode,classPeriods,rangeDescription} from "@/lib/timetable";
+export default function LessonTimeRange({slot,index,onChange,onRemove}:{slot:Slot;index:number;onChange:(side:"start"|"end",value:string)=>void;onRemove:()=>void}){
+ const [startMode,setStartMode]=useState(()=>boundaryMode(slot.start,"start")),[endMode,setEndMode]=useState(()=>boundaryMode(slot.end,"end"));
+ const prefix=`${dayLabel(slot.date)} 時間帯${index+1}`;
+ function select(side:"start"|"end",value:string){if(side==="start")setStartMode(value);else setEndMode(value);onChange(side,value==="manual"?"":value==="none"?(side==="start"?"00:00":"24:00"):(side==="start"?afterClass(Number(value)):beforeClass(Number(value))));}
+ const valid=!!slot.start&&!!slot.end&&slot.start<slot.end;
+ return <div className="lesson-range"><div className="lesson-range-heading"><strong>時間帯 {index+1}</strong><button type="button" className="icon" aria-label={`${prefix}を削除`} onClick={onRemove}><X size={18}/></button></div><div className="lesson-boundaries">{(["start","end"] as const).map(side=>{const mode=side==="start"?startMode:endMode;return <div className="lesson-boundary" key={side}><label>{side==="start"?"開始":"終了"}<select aria-label={`${prefix} ${side==="start"?"開始の指定方法":"終了の指定方法"}`} value={mode} onChange={e=>select(side,e.target.value)}><option value="manual">時刻を入力する</option><option value="none">{side==="start"?"開始指定なし":"終了指定なし"}</option>{classPeriods.map(p=><option key={p.period} value={p.period}>{p.period}限{side==="start"?"後":"前"}（{side==="start"?afterClass(p.period):beforeClass(p.period)}{side==="start"?"〜":"まで"}）</option>)}</select></label>{mode==="manual"?<input aria-label={`${prefix} ${side==="start"?"開始時刻":"終了時刻"}`} type="time" value={slot[side]} onInput={e=>onChange(side,e.currentTarget.value)}/>:<p className="lesson-time-value">{mode==="none"?(side==="start"?"当日 00:00から":"当日 24:00まで"):`${slot[side]}${side==="start"?"から":"まで"}`}</p>}</div>;})}</div>{valid?<p className="lesson-converted"><strong>{rangeDescription(slot)}</strong><span>{slot.start}〜{slot.end}</span></p>:slot.start&&slot.end?<p className="lesson-error" role="alert">この組み合わせでは空き時間がありません。授業前後の10分を考慮して、開始と終了を選び直してください。</p>:null}</div>;
+}

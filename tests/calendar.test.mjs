@@ -1,0 +1,2 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {overlaps} from '../lib/calendar-math.ts';
+test('重複は日付と時間帯で判定し隣接する予定は警告しない',()=>{const a={date:'2026-12-09',start:'11:10',end:'13:20'};assert.equal(overlaps(a,{...a,start:'13:00',end:'14:00'}),true);assert.equal(overlaps(a,{...a,start:'13:20',end:'14:00'}),false);assert.equal(overlaps(a,{...a,start:'10:00',end:'11:10'}),false);assert.equal(overlaps(a,{...a,date:'2026-12-10'}),false);assert.equal(overlaps({date:a.date,start:'18:30',end:'24:00'},{date:a.date,start:'23:00',end:'23:59'}),true);});
